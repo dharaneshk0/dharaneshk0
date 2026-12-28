@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 224" width="360" height="224" role="img" aria-label="Storage Reviewer disk analyzer">
+<title>Storage Reviewer disk analyzer</title>
+<defs>
+  <radialGradient id="night" r=".76" cx=".54" cy=".88"><stop stop-color="#324a97"/><stop offset="1" stop-color="#111a35"/></radialGradient>
+  <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#567ddb"/><stop offset=".46" stop-color="#324a97"/><stop offset="1" stop-color="#111a35"/></linearGradient>
+  <linearGradient id="steel" x2=".25" y2="1"><stop stop-color="#fffcf5"/><stop offset=".51" stop-color="#a5cfff"/><stop offset="1" stop-color="#567ddb"/></linearGradient>
+  <linearGradient id="ink" x2=".8" y2="1"><stop stop-color="#111a35"/><stop offset="1" stop-color="#0c162e"/></linearGradient>
+  <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+  <filter id="bloom" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<style>
+  @keyframes hover { 50% { transform:translateY(-5px) } }
+  @keyframes sparkle { 50% { opacity:.28 } }
+  .scene { animation:hover 4.8s ease-in-out infinite }
+  .glint { animation:sparkle 3.6s ease-in-out infinite }
+  
+  @keyframes stack {0%,18%,100%{transform:translateY(0)}55%{transform:translateY(-9px)}}
+  .disk{animation:stack 3.7s ease-in-out infinite}
+  .led{animation:sparkle 1.7s ease-in-out infinite}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="360" height="224" rx="18" fill="url(#night)"/>
+<g fill="#a5cfff"><circle cx="333" cy="34" r="0.7" opacity="0.55"/><circle cx="131" cy="63" r="0.7" opacity="0.3"/><circle cx="352" cy="195" r="1.45" opacity="0.3"/><circle cx="308" cy="114" r="0.7" opacity="0.3"/><circle cx="53" cy="61" r="0.7" opacity="0.3"/><circle cx="293" cy="56" r="1.45" opacity="0.85"/><circle cx="118" cy="120" r="1.45" opacity="0.55"/><circle cx="9" cy="200" r="0.7" opacity="0.85"/><circle cx="180" cy="77" r="0.7" opacity="0.42"/><circle cx="178" cy="32" r="0.7" opacity="0.85"/><circle cx="55" cy="97" r="1" opacity="0.55"/><circle cx="28" cy="192" r="1" opacity="0.3"/><circle cx="199" cy="26" r="1.45" opacity="0.55"/><circle cx="327" cy="164" r="1" opacity="0.42"/><circle cx="41" cy="17" r="1.45" opacity="0.42"/><circle cx="154" cy="26" r="0.7" opacity="0.3"/><circle cx="200" cy="77" r="1" opacity="0.55"/><circle cx="89" cy="100" r="1" opacity="0.42"/><circle cx="349" cy="74" r="1.45" opacity="0.3"/><circle cx="317" cy="168" r="0.7" opacity="0.42"/><circle cx="89" cy="124" r="1" opacity="0.55"/><circle cx="333" cy="182" r="1.45" opacity="0.42"/><circle cx="172" cy="202" r="0.7" opacity="0.42"/><circle cx="22" cy="86" r="1" opacity="0.55"/><circle cx="39" cy="60" r="1.45" opacity="0.55"/><circle cx="114" cy="173" r="1" opacity="0.85"/><circle cx="335" cy="123" r="0.7" opacity="0.55"/><circle cx="77" cy="69" r="1.45" opacity="0.55"/><circle cx="305" cy="115" r="1.45" opacity="0.85"/><circle cx="191" cy="62" r="0.7" opacity="0.85"/><circle cx="52" cy="199" r="0.7" opacity="0.3"/><circle cx="84" cy="166" r="0.7" opacity="0.85"/><circle cx="311" cy="22" r="1" opacity="0.85"/><circle cx="311" cy="125" r="1.45" opacity="0.55"/><circle cx="289" cy="8" r="1.45" opacity="0.3"/><circle cx="280" cy="198" r="1" opacity="0.55"/><circle cx="63" cy="81" r="1" opacity="0.42"/><circle cx="238" cy="6" r="1.45" opacity="0.55"/><circle cx="262" cy="201" r="0.7" opacity="0.3"/><circle cx="326" cy="82" r="1.45" opacity="0.42"/><circle cx="84" cy="101" r="0.7" opacity="0.3"/><circle cx="312" cy="88" r="1" opacity="0.3"/><circle cx="63" cy="98" r="1" opacity="0.42"/><circle cx="35" cy="67" r="1.45" opacity="0.3"/><circle cx="49" cy="193" r="1" opacity="0.3"/><circle cx="278" cy="202" r="0.7" opacity="0.42"/><circle cx="343" cy="127" r="1.45" opacity="0.42"/><circle cx="141" cy="141" r="1.45" opacity="0.85"/><circle cx="114" cy="144" r="1.45" opacity="0.42"/><circle cx="165" cy="108" r="1.45" opacity="0.55"/><circle cx="230" cy="138" r="1" opacity="0.3"/><circle cx="132" cy="63" r="0.7" opacity="0.55"/><circle cx="16" cy="156" r="1.45" opacity="0.42"/><g class="glint"><use href="#star" x="60" y="54"/><use href="#star" x="303" y="155"/><use href="#star" transform="translate(313 79) scale(.6)"/><use href="#star" transform="translate(37 144) scale(.5)"/></g></g>
+<g fill="none" stroke="#567ddb" opacity=".35"><ellipse cx="180" cy="188" rx="95" ry="11"/><ellipse cx="180" cy="188" rx="120" ry="17" stroke-dasharray="2 7"/></g>
+<g class="scene">
+<g transform="translate(180 128)"><g class="disk" style="animation-delay:-0.0s">
+<path d="M-88-3v19q0 5 8 9l64 28q16 7 32 0l64-28q8-4 8-9V-3" fill="url(#glass)" stroke="#99b3ff" stroke-width="1.8"/>
+<path d="M0 36v19q8 2 16-2l64-28q8-4 8-9V-3" fill="#161d4b" opacity=".88"/>
+<path d="M-80-9l66-27q14-5 28 0L80-9q17 7 0 15L14 34q-14 6-28 0L-80 6Q-97-2-80-9" fill="url(#steel)" stroke="#c4e9ff" stroke-width="1.8"/>
+<path d="M-68 23l28 12" stroke="#183364" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="50" cy="28" r="3.7" fill="#65ffe6" class="led"/><circle cx="63" cy="22.5" r="3.7" fill="#ffb06e"/>
+
+</g></g>
+<g transform="translate(180 92)"><g class="disk" style="animation-delay:-0.37s">
+<path d="M-88-3v19q0 5 8 9l64 28q16 7 32 0l64-28q8-4 8-9V-3" fill="url(#glass)" stroke="#99b3ff" stroke-width="1.8"/>
+<path d="M0 36v19q8 2 16-2l64-28q8-4 8-9V-3" fill="#161d4b" opacity=".88"/>
+<path d="M-80-9l66-27q14-5 28 0L80-9q17 7 0 15L14 34q-14 6-28 0L-80 6Q-97-2-80-9" fill="url(#steel)" stroke="#c4e9ff" stroke-width="1.8"/>
+<path d="M-68 23l28 12" stroke="#183364" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="50" cy="28" r="3.7" fill="#65ffe6" class="led"/><circle cx="63" cy="22.5" r="3.7" fill="#ffb06e"/>
+
+</g></g>
+<g transform="translate(180 56)"><g class="disk" style="animation-delay:-0.74s">
+<path d="M-88-3v19q0 5 8 9l64 28q16 7 32 0l64-28q8-4 8-9V-3" fill="url(#glass)" stroke="#99b3ff" stroke-width="1.8"/>
+<path d="M0 36v19q8 2 16-2l64-28q8-4 8-9V-3" fill="#161d4b" opacity=".88"/>
+<path d="M-80-9l66-27q14-5 28 0L80-9q17 7 0 15L14 34q-14 6-28 0L-80 6Q-97-2-80-9" fill="url(#steel)" stroke="#c4e9ff" stroke-width="1.8"/>
+<path d="M-68 23l28 12" stroke="#183364" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="50" cy="28" r="3.7" fill="#65ffe6" class="led"/><circle cx="63" cy="22.5" r="3.7" fill="#ffb06e"/>
+<ellipse rx="43" ry="18.6" fill="#172850"/><ellipse rx="31" ry="13.5" fill="none" stroke="#40ded6" stroke-width="6"/><path d="M0-13.5A31 13.5 0 0 1 30.8 1" stroke="#ff9566" stroke-width="6" fill="none"/><ellipse rx="9" ry="4.6" fill="#ddeeff"/>
+</g></g></g></svg>
