@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 220" width="1120" height="220" role="img" aria-label="How Proxie uses Whisper, FAISS, LangGraph and PyAutoGUI">
+<title>From a voice command to a desktop action</title>
+<defs>
+  <linearGradient id="space" x1="0" y1="0" x2=".88" y2="1">
+    <stop stop-color="#071937"/><stop offset=".47" stop-color="#201351"/><stop offset="1" stop-color="#2a103a"/>
+  </linearGradient>
+  <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="137" y1="104" x2="983" y2="104">
+    <stop stop-color="#33f7f0"/><stop offset=".32" stop-color="#947fff"/><stop offset=".66" stop-color="#ff68de"/><stop offset="1" stop-color="#ffba5b"/>
+  </linearGradient>
+  <linearGradient id="light" x2="0" y2="1">
+    <stop stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000012" stop-opacity=".35"/>
+  </linearGradient>
+  <pattern id="stars" width="152" height="89" patternUnits="userSpaceOnUse">
+    <path d="M19 21h2m54 27h1m60 19h1m-94 2h2m60-58h2m-58 24h1" stroke="#90bcff" stroke-width="2" opacity=".55"/>
+  </pattern>
+  <filter id="haze" x="-70%" y="-80%" width="240%" height="270%"><feGaussianBlur stdDeviation="7"/></filter>
+  <g id="base">
+    <ellipse cy="20" rx="83" ry="26" fill="currentColor" opacity=".3" filter="url(#haze)"/>
+    <ellipse cy="19" rx="75" ry="22" stroke="currentColor" stroke-width="2.3" fill="#110c31"/>
+    <ellipse cy="9" rx="73" ry="22" fill="currentColor"/>
+    <ellipse cy="5" rx="73" ry="22" fill="url(#light)"/>
+    <ellipse rx="73" ry="23" stroke="currentColor" stroke-width="2" fill="#141335"/>
+    <ellipse rx="61" ry="17" fill="currentColor" opacity=".31"/>
+  </g>
+  <path id="route" d="M137 104H983"/>
+  <path id="spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+</defs>
+<style>
+  @keyframes drift{50%{transform:translateY(-7px)}}
+  @keyframes signal{to{stroke-dashoffset:-280}}
+  @keyframes blink{50%{opacity:.22}}
+  @keyframes audio{50%{transform:scaleY(.53)}}
+  .walk{stroke-dasharray:25 255;animation:signal 2s linear infinite}
+  .float{animation:drift 3s ease-in-out infinite}
+  .pulse{animation:blink 2.6s ease infinite}
+  .bar{animation:audio .95s ease-in-out infinite}
+  text{font:bold 35px 'Segoe UI',Arial,sans-serif;fill:#f7f5ff;text-anchor:middle}
+  @media(prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="1120" height="220" rx="24" fill="url(#space)"/>
+<rect width="1120" height="220" rx="24" fill="url(#stars)"/>
+<g class="pulse" fill="#fcbdff"><use href="#spark" x="56" y="49"/><use href="#spark" x="776" y="58"/><use href="#spark" x="355" y="46"/><use href="#spark" x="1063" y="98"/></g>
+<g fill="none" stroke-linecap="round">
+  <use href="#route" stroke="#8873ff" opacity=".58" stroke-width="11" filter="url(#haze)"/>
+  <use href="#route" stroke="url(#spectrum)" stroke-width="4"/>
+  <use href="#route" class="walk" stroke="#fff5ff" stroke-width="5"/>
+</g>
+<g transform="translate(140 103)" color="#43f2ee">
+  <use href="#base"/>
+  <g class="float">
+    <g transform="translate(0 -41)" stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none">
+      <path class="bar" d="M-42-6v12M42-6v12M-14-33v66M14-33v66"/>
+      <path class="bar" style="animation-delay:-.54s" d="M-28-17v34M28-17v34M0-23v46" stroke="#aeffff"/>
+    </g>
+  </g>
+  <text y="86">Whisper</text>
+</g>
+<g transform="translate(420 103)" color="#aa92ff">
+  <use href="#base"/>
+  <g class="float" style="animation-delay:-.62s">
+    <path d="M-41-63V-21C-41-2 41-2 41-21V-63" fill="#6233df" stroke="#beacff" stroke-width="4"/>
+    <path d="M-41-50C-41-31 41-31 41-50M-41-35C-41-16 41-16 41-35" fill="none" stroke="#c9c9ff" stroke-width="4"/>
+    <ellipse cy="-64" rx="41" ry="14" fill="currentColor" stroke="#ddd7ff" stroke-width="4"/>
+    <ellipse cy="-64" rx="22" ry="6" fill="#744be3"/>
+  </g>
+  <text y="86">FAISS</text>
+</g>
+<g transform="translate(700 103)" color="#ff67ca">
+  <use href="#base"/>
+  <g class="float" style="animation-delay:-1.24s">
+    <path d="M-42-41L0-74 42-41 0-10ZM-42-41H42M0-74V-10" fill="none" stroke="currentColor" stroke-width="5"/>
+    <g fill="#ff80dc" stroke="#ffd3f8" stroke-width="4">
+      <circle cy="-74" r="10"/><circle cx="-42" cy="-41" r="10"/><circle cx="42" cy="-41" r="10"/><circle cy="-10" r="10"/><circle cy="-41" r="8" fill="white"/>
+    </g>
+  </g>
+  <text y="86">LangGraph</text>
+</g>
+<g transform="translate(980 103)" color="#ffb458">
+  <use href="#base"/>
+  <g class="float" style="animation-delay:-1.86s">
+    <rect x="-47" y="-76" width="94" height="63" rx="10" fill="#3a1758" stroke="currentColor" stroke-width="7"/>
+    <path d="M-23-2h46M0-13V-3" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-12-62l31 18-13 3 7 12-9 5-7-13-9 10Z" fill="#ffedb1"/>
+  </g>
+  <text y="86">PyAutoGUI</text>
+</g>
+</svg>

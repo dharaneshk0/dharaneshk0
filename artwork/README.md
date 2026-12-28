@@ -1,25 +1,27 @@
-# Inside the valley
+# Proxie in orbit
 
-The profile uses four animated SVG illustrations and one rendered 3D loop. All six display assets, including the still banner, live in `../assets/`. Viewing the profile requires no build step.
+The profile ships five WebP loops, a still for each loop and an animated SVG diagram. All the display files live in `../assets/`. GitHub can show them directly.
 
-### Render the artwork
+## Build the animations
 
-Use Python 3.13 with a graphics driver that supports OpenGL 3.3. From the repository root in PowerShell, run the following commands.
+The renderer uses Python 3.13 and an OpenGL 3.3 graphics context. Run these commands in PowerShell from the root of the repository.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r artwork/requirements.txt
-.\.venv\Scripts\python.exe -B artwork/valley.py
-.\.venv\Scripts\python.exe -B artwork/icons.py
+.\.venv\Scripts\python.exe -B artwork/skyline.py
+.\.venv\Scripts\python.exe -B artwork/projects.py
 ```
 
-Running these scripts replaces the generated files in `assets/`. The first renders both banners. The second rebuilds only the illustrations and needs no GPU. To make a quick proof before rendering the whole loop, append `--still` to the `valley.py` command. This updates only `valley-still.webp`.
+The first script renders the profile banner. The second renders the four project covers. Running either script replaces its output files in `assets/`. Append `--still` to either command to update only its still images.
 
-### Customize the scene
+## Change the artwork
 
-- **Robot** — `proxie.glsl` defines the body and face using signed distance functions. The camera, lighting, hand rotation and blink timing all live in the shader. The time variable spans one revolution per loop.
-- **Camera output** — `scene.py` renders each pose offscreen at 1152 × 1152 and downsamples it for clean edges.
-- **Landscape** — `valley.py` draws a seeded mountain skyline in `base()`. Change the name, type size and colors there. The `frame()` function animates the waveform, sky and light beneath the robot. Each group of three frames takes 125 milliseconds, giving 24 frames per second.
-- **Project art** — `icons.py` contains the vector paths and keyframes. Each SVG uses its own reduced-motion media query. The README uses a picture source to request the still banner when the viewer prefers reduced motion.
+- **Pilot and spacecraft** — `pilot.glsl` builds the hull, engines, helmet, face and cockpit from signed distance functions. Look in `placeCamera` for the flight path and in `face` for the wink and grin.
+- **Project models** — `models.glsl` contains four scenes. The mode number selects the microphone, storage drives, code windows or globe.
+- **Lighting** — `studio.glsl` traces camera rays, calculates shadows, and adds colored reflections and rim lighting. `scene.py` supplies the OpenGL context and downsamples each frame.
+- **Skyline** — `skyline.py` draws the nebula, ringed planet and city, sets the typography and adds the moving waveform and engine glow. The 1440 × 612 banner runs at 24 frames per second for 4.5 seconds.
+- **Project backgrounds** — `projects.py` draws the star fields, orbital tracks and Proxie waveform. Each 400 × 250 loop contains 72 frames and lasts 3.6 seconds.
+- **Voice diagram** — edit `assets/voice-path.svg` directly. It uses CSS keyframes. The SVG and all five picture elements honor the reduced-motion preference.
 
-The bundled [Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) font files are distributed with their SIL Open Font License notices in `fonts/`.
+[Space Grotesk](https://github.com/google/fonts/tree/main/ofl/spacegrotesk) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) are bundled with their SIL Open Font License notices in `fonts/`.
